@@ -1,96 +1,416 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f6f7f8">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="WindyElectronics">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>WindyElectronics</title>
+
 <style>
-:root{--bg:#f6f7f8;--card:#fff;--ink:#20252b;--muted:#7b838d;--line:#e8eaed;--green:#176b52;--soft:#eaf4ef}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
-header{background:#fff;border-bottom:1px solid var(--line);padding:calc(13px + env(safe-area-inset-top)) 18px 13px;position:sticky;top:0;z-index:5}
-.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--green)}.carttop{border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:13px;background:#fff}
-main{max-width:680px;margin:auto;padding:18px 16px 25px}.search{display:flex;gap:8px;background:#eef0f2;border-radius:11px;padding:12px 14px;margin:17px 0}.search input{border:0;outline:0;background:none;width:100%;font-size:15px}
-.banner{background:#17251f;color:white;border-radius:16px;padding:23px 20px;margin-bottom:25px;position:relative;overflow:hidden}.banner:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff25;border-radius:50%;right:-30px;top:-50px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff08}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#a6cabb;font-weight:700}.banner h1{font-size:27px;line-height:1.12;letter-spacing:-1px;margin:9px 0}.banner p{color:#c6d0cb;font-size:13px;margin:0}
-.heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 13px}.heading h2{font-size:21px;letter-spacing:-.5px;margin:0}.heading small{color:var(--muted)}
-.filters{display:flex;gap:8px;overflow:auto;padding-bottom:15px}.filter{border:1px solid var(--line);background:#fff;color:#535b64;padding:8px 13px;border-radius:20px;white-space:nowrap;font-size:12px}.filter.active{background:#1b2923;color:white;border-color:#1b2923}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}.visual{height:142px;background:#eff3f0;display:grid;place-items:center;position:relative}.visual .flag{position:absolute;top:9px;left:9px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:4px 6px;font-size:9px;color:#59635e}
-.board{width:142px;height:94px;background:#246b59;border:6px solid #194b40;border-radius:7px;box-shadow:0 10px 18px #18372e22;transform:rotate(-4deg);padding:14px;color:#e5fff5}.board b{font-size:15px}.board small{display:block;font-size:7px;letter-spacing:1.5px;color:#bce5d2}.kit{display:flex;align-items:center;gap:9px}.module{background:#d6dce1;border:1px solid #aeb8bf;border-radius:5px;width:62px;height:49px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#45535d}.cables{display:flex;gap:5px;height:53px;align-items:center}.cables i{height:45px;width:4px;border-radius:5px;background:#df6c55;transform:rotate(12deg)}.cables i:nth-child(2){background:#d7b64c;transform:rotate(5deg)}.cables i:nth-child(3){background:#477eb6;transform:rotate(-5deg)}.cables i:nth-child(4){background:#3b9875;transform:rotate(-12deg)}
-.details{padding:12px}.category{font-size:9px;color:#8a929b;text-transform:uppercase;letter-spacing:.8px}.details h3{font-size:15px;line-height:1.25;margin:5px 0}.desc{font-size:11px;line-height:1.4;color:var(--muted);min-height:43px;margin:0 0 9px}.support{display:inline-block;background:var(--soft);color:#176247;border-radius:5px;padding:5px 7px;font-size:10px;font-weight:750;margin-bottom:10px}.bundle{display:inline-block;background:#f0f2f4;color:#59616a;border-radius:5px;padding:5px 7px;font-size:10px;margin-bottom:10px}.price{font-size:13px;font-weight:800;margin-bottom:9px}.price small{display:block;font-size:9px;color:#9299a2;font-weight:400}.add{width:100%;border:0;border-radius:7px;background:var(--green);color:white;padding:10px 7px;font-weight:700;font-size:12px}
-.view{display:none}.view.active{display:block}.detail-card,.cart-card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:12px}.back{border:0;background:none;color:var(--green);padding:5px 0 15px;font-weight:700}.detail-card h2{margin:8px 0}.detail-visual{height:210px;border-radius:10px;background:#eff3f0;display:grid;place-items:center;margin-bottom:15px}.detail-visual .board{transform:none;width:210px;height:140px;padding:23px}.detail-visual .board b{font-size:23px}.detail-visual .board small{font-size:9px}.detail-desc{color:var(--muted);font-size:13px;line-height:1.5}.detail-card .support{font-size:12px}.cart-line{display:flex;justify-content:space-between;gap:10px;align-items:center}.cart-line strong{font-size:14px}.cart-line small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:#fff;border-radius:7px;width:30px;height:30px;font-size:17px}.empty{text-align:center;padding:45px 15px;color:var(--muted)}
-nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}nav button{background:none;border:0;color:#7a828b;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--green);font-weight:800}
-.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;background:#202923;color:#fff;padding:11px 15px;border-radius:8px;font-size:12px;transition:.2s;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
-@media(max-width:370px){.grid{gap:8px}.details{padding:9px}.visual{height:125px}.details h3{font-size:14px}.desc{font-size:10px}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f5f6f7;
+  color: #202124;
+}
+
+header {
+  background: #fff;
+  border-bottom: 1px solid #e5e5e5;
+  padding: 18px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-size: 21px;
+  font-weight: 700;
+}
+
+nav {
+  display: flex;
+  gap: 18px;
+}
+
+nav button {
+  border: 0;
+  background: none;
+  font-size: 15px;
+  cursor: pointer;
+  color: #333;
+}
+
+main {
+  max-width: 1050px;
+  margin: 30px auto;
+  padding: 0 18px;
+}
+
+h1 {
+  font-size: 28px;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: #777;
+  margin-bottom: 25px;
+}
+
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 16px;
+  margin-bottom: 22px;
+}
+
+.products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+}
+
+.product {
+  background: white;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+  padding: 18px;
+}
+
+.product-image {
+  height: 155px;
+  background: #f1f3f5;
+  border-radius: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  margin-bottom: 16px;
+}
+
+.product h2 {
+  font-size: 19px;
+  margin: 0 0 9px;
+}
+
+.description {
+  color: #777;
+  font-size: 14px;
+  min-height: 38px;
+}
+
+.price {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 17px 0;
+}
+
+.support {
+  font-size: 13px;
+  color: #21864a;
+  margin: 10px 0;
+}
+
+.primary {
+  width: 100%;
+  padding: 13px;
+  border: 0;
+  border-radius: 7px;
+  background: #202124;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.primary:active {
+  background: #444;
+}
+
+#cartPage {
+  display: none;
+}
+
+.cart-item {
+  background: white;
+  padding: 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  margin: 12px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.cart-item button {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 7px 12px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.total {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 22px 0;
+}
+
+footer {
+  text-align: center;
+  color: #888;
+  padding: 35px 10px;
+  font-size: 13px;
+}
+
+.empty {
+  color: #777;
+  padding: 20px 0;
+}
+
+@media (max-width: 480px) {
+  header {
+    padding: 15px;
+  }
+
+  .logo {
+    font-size: 17px;
+  }
+
+  nav {
+    gap: 10px;
+  }
+
+  nav button {
+    font-size: 13px;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+}
 </style>
 </head>
+
 <body>
-<header><div class="top"><div class="brand">Windy<span>Electronics</span></div><button class="carttop" onclick="showView('cart')">Корзина · <b id="cartCount">0</b></button></div></header>
+
+<header>
+  <div class="logo">WindyElectronics</div>
+
+  <nav>
+    <button onclick="showShop()">Магазин</button>
+    <button onclick="showCart()">
+      Корзина (<span id="cartCount">0</span>)
+    </button>
+  </nav>
+</header>
+
 <main>
-<section id="shop" class="view active">
-  <div class="search">⌕ <input id="search" placeholder="Найти товар" autocomplete="off"></div>
-  <div class="banner"><div class="eyebrow">WindyElectronics · магазин</div><h1>Техника для<br>твоих идей.</h1><p>Устройства и комплектующие для собственных проектов.</p></div>
-  <div class="heading"><h2>Каталог</h2><small id="itemsCount">2 товара</small></div>
-  <div class="filters"><button class="filter active" data-filter="all">Все товары</button><button class="filter" data-filter="device">Устройства</button><button class="filter" data-filter="accessory">Аксессуары</button></div>
-  <div class="grid" id="grid">
-    <article class="product" data-kind="device" data-name="windybox 1 comos плата устройство">
-      <div class="visual"><span class="flag">Фирменный продукт</span><div class="board"><b>WindyBOX 1</b><small>MAIN BOARD</small></div></div>
-      <div class="details"><div class="category">Платы и устройства</div><h3>WindyBOX 1</h3><p class="desc">Основное устройство WindyElectronics для электронных и программных проектов.</p><div class="support">✓ Поддержка ComOS</div><div class="price">Цена уточняется<small>Стоимость по запросу</small></div><button class="add" onclick="addToCart('box')">В корзину</button></div>
-    </article>
-    <article class="product" data-kind="accessory" data-name="hw-479 модуль 4 провода комплект">
-      <div class="visual"><span class="flag">Комплект аксессуаров</span><div class="kit"><div class="module">HW-479</div><div class="cables"><i></i><i></i><i></i><i></i></div></div></div>
-      <div class="details"><div class="category">Аксессуары</div><h3>HW-479 + 4 провода</h3><p class="desc">Модуль HW-479 и четыре провода. Продаются одним комплектом.</p><div class="bundle">Комплект · 5 предметов</div><div class="price">Цена уточняется<small>Только комплектом</small></div><button class="add" onclick="addToCart('kit')">В корзину</button></div>
-    </article>
-  </div>
-  <p id="noResults" class="empty" style="display:none">Ничего не найдено.</p>
-</section>
-<section id="product" class="view"><button class="back" onclick="showView('shop')">← Назад в каталог</button><div class="detail-card"><div class="detail-visual"><div class="board"><b>WindyBOX 1</b><small>MAIN BOARD</small></div></div><div class="category">Платы и устройства</div><h2>WindyBOX 1</h2><div class="support">✓ Поддержка ComOS</div><p class="detail-desc">Основное устройство WindyElectronics для электронных и программных проектов. Стоимость и наличие уточняются.</p><button class="add" onclick="addToCart('box')">Добавить в корзину</button></div></section>
-<section id="cart" class="view"><div class="heading"><h2>Корзина</h2><small id="cartSub">0 товаров</small></div><div id="cartItems"></div><button class="add" id="checkout" style="display:none;padding:14px" onclick="alert('Оформление заказа пока не подключено.')">Перейти к оформлению</button></section>
-<section id="account" class="view"><div class="heading"><h2>Магазин</h2></div><div class="detail-card"><h3>WindyElectronics</h3><p class="detail-desc">Магазин устройств и комплектующих для проектов и экспериментов.</p><p class="detail-desc">Информация о ценах, наличии и оформлении заказов будет добавлена отдельно.</p><div class="support">✓ WindyBOX 1 поддерживает ComOS</div></div></section>
+
+  <section id="shopPage">
+    <h1>Каталог товаров</h1>
+    <p class="subtitle">
+      Электроника и комплектующие WindyElectronics
+    </p>
+
+    <input
+      class="search"
+      id="search"
+      placeholder="Поиск товаров..."
+      oninput="renderProducts()"
+    >
+
+    <div class="products" id="products"></div>
+  </section>
+
+  <section id="cartPage">
+    <h1>Корзина</h1>
+    <p class="subtitle">Ваши выбранные товары</p>
+
+    <div id="cartItems"></div>
+
+    <div class="total" id="total">
+      Итого: 0 ₽
+    </div>
+
+    <button class="primary" onclick="checkout()">
+      Оформить заказ
+    </button>
+  </section>
+
 </main>
-<nav>
-<button class="active" data-view="shop"><b>⌂</b>Главная</button>
-<button data-view="shop" onclick="document.getElementById('search').focus()"><b>⌕</b>Поиск</button>
-<button data-view="cart"><b>▣</b>Корзина</button>
-<button data-view="account"><b>○</b>Магазин</button>
-</nav>
-<div class="toast" id="toast"></div>
+
+<footer>
+  WindyElectronics © 2026
+</footer>
+
 <script>
-const names={box:'WindyBOX 1',kit:'HW-479 + 4 провода'};
-let cart={};
-function showView(id){
- document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id || (id==='product'&&b.dataset.view==='shop')));
- if(id==='cart')renderCart();
- window.scrollTo({top:0,behavior:'smooth'});
+const products = [
+  {
+    id: 1,
+    name: "WindyBOX 1",
+    description: "Электронное устройство WindyElectronics.",
+    price: 7200,
+    icon: "▣",
+    support: true
+  },
+  {
+    id: 2,
+    name: "HW-479 + 4 провода",
+    description: "Комплект: модуль HW-479 и четыре провода.",
+    price: 244,
+    icon: "⌁",
+    support: false
+  }
+];
+
+let cart = {};
+
+function renderProducts() {
+  const query = document
+    .getElementById("search")
+    .value.toLowerCase();
+
+  const list = products.filter(product =>
+    product.name.toLowerCase().includes(query)
+  );
+
+  document.getElementById("products").innerHTML =
+    list.length
+      ? list.map(product => `
+          <article class="product">
+            <div class="product-image">
+              ${product.icon}
+            </div>
+
+            <h2>${product.name}</h2>
+
+            <div class="description">
+              ${product.description}
+            </div>
+
+            ${
+              product.support
+                ? '<div class="support">✓ Поддержка ComOS</div>'
+                : ''
+            }
+
+            <div class="price">
+              ${product.price.toLocaleString("ru-RU")} ₽
+            </div>
+
+            <button
+              class="primary"
+              onclick="addToCart(${product.id})"
+            >
+              Добавить в корзину
+            </button>
+          </article>
+        `).join("")
+      : '<p class="empty">Товары не найдены.</p>';
 }
-document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
-function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
-function addToCart(id){cart[id]=(cart[id]||0)+1;updateCount();toast(names[id]+' добавлен в корзину')}
-function updateCount(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
-function renderCart(){
- const el=document.getElementById('cartItems'),ids=Object.keys(cart).filter(k=>cart[k]>0);
- document.getElementById('cartSub').textContent=ids.reduce((a,k)=>a+cart[k],0)+' товаров';
- document.getElementById('checkout').style.display=ids.length?'block':'none';
- if(!ids.length){el.innerHTML='<div class="empty">Корзина пока пустая.<br>Добавь товары из каталога.</div>';return}
- el.innerHTML=ids.map(k=>`<div class="cart-card"><div class="cart-line"><div><strong>${names[k]}</strong><small>${k==='kit'?'Модуль HW-479 и 4 провода':'Поддержка ComOS'}</small></div><div class="qty"><button onclick="changeQty('${k}',-1)">−</button><b>${cart[k]}</b><button onclick="changeQty('${k}',1)">+</button></div></div></div>`).join('');
+
+function addToCart(id) {
+  cart[id] = (cart[id] || 0) + 1;
+  updateCount();
 }
-function changeQty(k,n){cart[k]+=n;if(cart[k]<=0)delete cart[k];updateCount();renderCart()}
-document.getElementById('search').addEventListener('input',e=>{
- const q=e.target.value.toLocaleLowerCase('ru');let count=0;
- document.querySelectorAll('.product').forEach(p=>{const show=p.dataset.name.includes(q);p.style.display=show?'':'none';if(show)count++});
- document.getElementById('itemsCount').textContent=count+' товара';
- document.getElementById('noResults').style.display=count?'none':'block';
-});
-document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
- document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));
- let count=0;document.querySelectorAll('.product').forEach(p=>{const show=b.dataset.filter==='all'||p.dataset.kind===b.dataset.filter;p.style.display=show?'':'none';if(show)count++});
- document.getElementById('itemsCount').textContent=count+' товара';document.getElementById('noResults').style.display=count?'none':'block';
-}));
-if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+
+function updateCount() {
+  const count = Object.values(cart)
+    .reduce((sum, quantity) => sum + quantity, 0);
+
+  document.getElementById("cartCount").textContent = count;
+}
+
+function showShop() {
+  document.getElementById("shopPage").style.display = "block";
+  document.getElementById("cartPage").style.display = "none";
+}
+
+function showCart() {
+  document.getElementById("shopPage").style.display = "none";
+  document.getElementById("cartPage").style.display = "block";
+
+  renderCart();
+}
+
+function renderCart() {
+  const items = Object.entries(cart);
+  let sum = 0;
+
+  const cartItems = document.getElementById("cartItems");
+
+  if (items.length === 0) {
+    cartItems.innerHTML =
+      '<p class="empty">Корзина пока пустая.</p>';
+  } else {
+    cartItems.innerHTML = items.map(([id, quantity]) => {
+      const product = products.find(
+        item => item.id === Number(id)
+      );
+
+      if (!product) return "";
+
+      sum += product.price * quantity;
+
+      return `
+        <div class="cart-item">
+          <div>
+            <b>${product.name}</b><br>
+            ${product.price.toLocaleString("ru-RU")} ₽ × ${quantity}
+          </div>
+
+          <div>
+            <button onclick="changeQty(${id}, -1)">−</button>
+            <button onclick="changeQty(${id}, 1)">+</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  document.getElementById("total").textContent =
+    "Итого: " + sum.toLocaleString("ru-RU") + " ₽";
+}
+
+function changeQty(id, delta) {
+  if (!cart[id]) return;
+
+  cart[id] += delta;
+
+  if (cart[id] <= 0) {
+    delete cart[id];
+  }
+
+  updateCount();
+  renderCart();
+}
+
+function checkout() {
+  if (Object.keys(cart).length === 0) {
+    alert("Корзина пустая!");
+    return;
+  }
+
+  alert(
+    "Заказ сформирован!\n\n" +
+    "Для оформления свяжитесь с WindyElectronics."
+  );
+}
+
+renderProducts();
+updateCount();
 </script>
-</body></html>
+
+</body>
+</html>
