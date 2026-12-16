@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6f7f8">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="WindyElectronics">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>WindyElectronics</title>
+<style>
+:root{--bg:#f6f7f8;--card:#fff;--ink:#20252b;--muted:#7b838d;--line:#e8eaed;--green:#176b52;--soft:#eaf4ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+header{background:#fff;border-bottom:1px solid var(--line);padding:calc(13px + env(safe-area-inset-top)) 18px 13px;position:sticky;top:0;z-index:5}
+.top{display:flex;align-items:center;justify-content:space-between}.brand{font-size:20px;font-weight:850;letter-spacing:-.7px}.brand span{color:var(--green)}.carttop{border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:13px;background:#fff}
+main{max-width:680px;margin:auto;padding:18px 16px 25px}.search{display:flex;gap:8px;background:#eef0f2;border-radius:11px;padding:12px 14px;margin:17px 0}.search input{border:0;outline:0;background:none;width:100%;font-size:15px}
+.banner{background:#17251f;color:white;border-radius:16px;padding:23px 20px;margin-bottom:25px;position:relative;overflow:hidden}.banner:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #ffffff25;border-radius:50%;right:-30px;top:-50px;box-shadow:0 0 0 25px #ffffff0b,0 0 0 50px #ffffff08}.eyebrow{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#a6cabb;font-weight:700}.banner h1{font-size:27px;line-height:1.12;letter-spacing:-1px;margin:9px 0}.banner p{color:#c6d0cb;font-size:13px;margin:0}
+.heading{display:flex;justify-content:space-between;align-items:end;margin:0 0 13px}.heading h2{font-size:21px;letter-spacing:-.5px;margin:0}.heading small{color:var(--muted)}
+.filters{display:flex;gap:8px;overflow:auto;padding-bottom:15px}.filter{border:1px solid var(--line);background:#fff;color:#535b64;padding:8px 13px;border-radius:20px;white-space:nowrap;font-size:12px}.filter.active{background:#1b2923;color:white;border-color:#1b2923}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.product{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;min-width:0}.visual{height:142px;background:#eff3f0;display:grid;place-items:center;position:relative}.visual .flag{position:absolute;top:9px;left:9px;background:#fff;border:1px solid var(--line);border-radius:4px;padding:4px 6px;font-size:9px;color:#59635e}
+.board{width:142px;height:94px;background:#246b59;border:6px solid #194b40;border-radius:7px;box-shadow:0 10px 18px #18372e22;transform:rotate(-4deg);padding:14px;color:#e5fff5}.board b{font-size:15px}.board small{display:block;font-size:7px;letter-spacing:1.5px;color:#bce5d2}.kit{display:flex;align-items:center;gap:9px}.module{background:#d6dce1;border:1px solid #aeb8bf;border-radius:5px;width:62px;height:49px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#45535d}.cables{display:flex;gap:5px;height:53px;align-items:center}.cables i{height:45px;width:4px;border-radius:5px;background:#df6c55;transform:rotate(12deg)}.cables i:nth-child(2){background:#d7b64c;transform:rotate(5deg)}.cables i:nth-child(3){background:#477eb6;transform:rotate(-5deg)}.cables i:nth-child(4){background:#3b9875;transform:rotate(-12deg)}
+.details{padding:12px}.category{font-size:9px;color:#8a929b;text-transform:uppercase;letter-spacing:.8px}.details h3{font-size:15px;line-height:1.25;margin:5px 0}.desc{font-size:11px;line-height:1.4;color:var(--muted);min-height:43px;margin:0 0 9px}.support{display:inline-block;background:var(--soft);color:#176247;border-radius:5px;padding:5px 7px;font-size:10px;font-weight:750;margin-bottom:10px}.bundle{display:inline-block;background:#f0f2f4;color:#59616a;border-radius:5px;padding:5px 7px;font-size:10px;margin-bottom:10px}.price{font-size:13px;font-weight:800;margin-bottom:9px}.price small{display:block;font-size:9px;color:#9299a2;font-weight:400}.add{width:100%;border:0;border-radius:7px;background:var(--green);color:white;padding:10px 7px;font-weight:700;font-size:12px}
+.view{display:none}.view.active{display:block}.detail-card,.cart-card{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;margin-bottom:12px}.back{border:0;background:none;color:var(--green);padding:5px 0 15px;font-weight:700}.detail-card h2{margin:8px 0}.detail-visual{height:210px;border-radius:10px;background:#eff3f0;display:grid;place-items:center;margin-bottom:15px}.detail-visual .board{transform:none;width:210px;height:140px;padding:23px}.detail-visual .board b{font-size:23px}.detail-visual .board small{font-size:9px}.detail-desc{color:var(--muted);font-size:13px;line-height:1.5}.detail-card .support{font-size:12px}.cart-line{display:flex;justify-content:space-between;gap:10px;align-items:center}.cart-line strong{font-size:14px}.cart-line small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.qty{display:flex;align-items:center;gap:10px}.qty button{border:1px solid var(--line);background:#fff;border-radius:7px;width:30px;height:30px;font-size:17px}.empty{text-align:center;padding:45px 15px;color:var(--muted)}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:8;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 8px calc(9px + env(safe-area-inset-bottom))}nav button{background:none;border:0;color:#7a828b;font-size:10px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:62px}nav button b{font-size:19px;font-weight:500}nav button.active{color:var(--green);font-weight:800}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom));transform:translate(-50%,12px);opacity:0;background:#202923;color:#fff;padding:11px 15px;border-radius:8px;font-size:12px;transition:.2s;z-index:10;white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:370px){.grid{gap:8px}.details{padding:9px}.visual{height:125px}.details h3{font-size:14px}.desc{font-size:10px}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand">Windy<span>Electronics</span></div><button class="carttop" onclick="showView('cart')">Корзина · <b id="cartCount">0</b></button></div></header>
+<main>
+<section id="shop" class="view active">
+  <div class="search">⌕ <input id="search" placeholder="Найти товар" autocomplete="off"></div>
+  <div class="banner"><div class="eyebrow">WindyElectronics · магазин</div><h1>Техника для<br>твоих идей.</h1><p>Устройства и комплектующие для собственных проектов.</p></div>
+  <div class="heading"><h2>Каталог</h2><small id="itemsCount">2 товара</small></div>
+  <div class="filters"><button class="filter active" data-filter="all">Все товары</button><button class="filter" data-filter="device">Устройства</button><button class="filter" data-filter="accessory">Аксессуары</button></div>
+  <div class="grid" id="grid">
+    <article class="product" data-kind="device" data-name="windybox 1 comos плата устройство">
+      <div class="visual"><span class="flag">Фирменный продукт</span><div class="board"><b>WindyBOX 1</b><small>MAIN BOARD</small></div></div>
+      <div class="details"><div class="category">Платы и устройства</div><h3>WindyBOX 1</h3><p class="desc">Основное устройство WindyElectronics для электронных и программных проектов.</p><div class="support">✓ Поддержка ComOS</div><div class="price">Цена уточняется<small>Стоимость по запросу</small></div><button class="add" onclick="addToCart('box')">В корзину</button></div>
+    </article>
+    <article class="product" data-kind="accessory" data-name="hw-479 модуль 4 провода комплект">
+      <div class="visual"><span class="flag">Комплект аксессуаров</span><div class="kit"><div class="module">HW-479</div><div class="cables"><i></i><i></i><i></i><i></i></div></div></div>
+      <div class="details"><div class="category">Аксессуары</div><h3>HW-479 + 4 провода</h3><p class="desc">Модуль HW-479 и четыре провода. Продаются одним комплектом.</p><div class="bundle">Комплект · 5 предметов</div><div class="price">Цена уточняется<small>Только комплектом</small></div><button class="add" onclick="addToCart('kit')">В корзину</button></div>
+    </article>
+  </div>
+  <p id="noResults" class="empty" style="display:none">Ничего не найдено.</p>
+</section>
+<section id="product" class="view"><button class="back" onclick="showView('shop')">← Назад в каталог</button><div class="detail-card"><div class="detail-visual"><div class="board"><b>WindyBOX 1</b><small>MAIN BOARD</small></div></div><div class="category">Платы и устройства</div><h2>WindyBOX 1</h2><div class="support">✓ Поддержка ComOS</div><p class="detail-desc">Основное устройство WindyElectronics для электронных и программных проектов. Стоимость и наличие уточняются.</p><button class="add" onclick="addToCart('box')">Добавить в корзину</button></div></section>
+<section id="cart" class="view"><div class="heading"><h2>Корзина</h2><small id="cartSub">0 товаров</small></div><div id="cartItems"></div><button class="add" id="checkout" style="display:none;padding:14px" onclick="alert('Оформление заказа пока не подключено.')">Перейти к оформлению</button></section>
+<section id="account" class="view"><div class="heading"><h2>Магазин</h2></div><div class="detail-card"><h3>WindyElectronics</h3><p class="detail-desc">Магазин устройств и комплектующих для проектов и экспериментов.</p><p class="detail-desc">Информация о ценах, наличии и оформлении заказов будет добавлена отдельно.</p><div class="support">✓ WindyBOX 1 поддерживает ComOS</div></div></section>
+</main>
+<nav>
+<button class="active" data-view="shop"><b>⌂</b>Главная</button>
+<button data-view="shop" onclick="document.getElementById('search').focus()"><b>⌕</b>Поиск</button>
+<button data-view="cart"><b>▣</b>Корзина</button>
+<button data-view="account"><b>○</b>Магазин</button>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const names={box:'WindyBOX 1',kit:'HW-479 + 4 провода'};
+let cart={};
+function showView(id){
+ document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id || (id==='product'&&b.dataset.view==='shop')));
+ if(id==='cart')renderCart();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),1800)}
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCount();toast(names[id]+' добавлен в корзину')}
+function updateCount(){document.getElementById('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function renderCart(){
+ const el=document.getElementById('cartItems'),ids=Object.keys(cart).filter(k=>cart[k]>0);
+ document.getElementById('cartSub').textContent=ids.reduce((a,k)=>a+cart[k],0)+' товаров';
+ document.getElementById('checkout').style.display=ids.length?'block':'none';
+ if(!ids.length){el.innerHTML='<div class="empty">Корзина пока пустая.<br>Добавь товары из каталога.</div>';return}
+ el.innerHTML=ids.map(k=>`<div class="cart-card"><div class="cart-line"><div><strong>${names[k]}</strong><small>${k==='kit'?'Модуль HW-479 и 4 провода':'Поддержка ComOS'}</small></div><div class="qty"><button onclick="changeQty('${k}',-1)">−</button><b>${cart[k]}</b><button onclick="changeQty('${k}',1)">+</button></div></div></div>`).join('');
+}
+function changeQty(k,n){cart[k]+=n;if(cart[k]<=0)delete cart[k];updateCount();renderCart()}
+document.getElementById('search').addEventListener('input',e=>{
+ const q=e.target.value.toLocaleLowerCase('ru');let count=0;
+ document.querySelectorAll('.product').forEach(p=>{const show=p.dataset.name.includes(q);p.style.display=show?'':'none';if(show)count++});
+ document.getElementById('itemsCount').textContent=count+' товара';
+ document.getElementById('noResults').style.display=count?'none':'block';
+});
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));
+ let count=0;document.querySelectorAll('.product').forEach(p=>{const show=b.dataset.filter==='all'||p.dataset.kind===b.dataset.filter;p.style.display=show?'':'none';if(show)count++});
+ document.getElementById('itemsCount').textContent=count+' товара';document.getElementById('noResults').style.display=count?'none':'block';
+}));
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
